@@ -6,9 +6,9 @@ Learn more:
 
 The Ted Talk https://www.youtube.com/watch?v=53T5eYxGf3I
 
-The Site https://www.opensourceecology.org/gvcs/
+The Site https://www.opensourceecology.org/
 
-The Wiki https://wiki.opensourceecology.org/wiki/Global_Village_Construction_Set
+The Wiki https://wiki.opensourceecology.org/wiki/
 
 # Credit
 
