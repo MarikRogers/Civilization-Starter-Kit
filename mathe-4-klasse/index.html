@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathe Klasse 4 – Übungsblatt</title>
+<meta name="claude:search" content="Ein druckbares Mathe-Übungsblatt für die 4. Klasse im Zahlenraum bis 1 000 000. Es enthält Nachbarzahlen, Stellenwerttafel, schriftliches Addieren und Subtrahieren auf Rechenkästchen, Zahlwörter, Zahlenrätsel, Würfel-Kippfolgen, Sachaufgaben, Klecksaufgaben und Würfelgebäude. Die Lösungen lassen sich per Knopf in roter Korrekturfarbe einblenden. Es sieht aus wie ein Arbeitsblatt auf kariertem Rechenheftpapier.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: freundlich, klar, schulisch – ein echtes Arbeitsblatt, keine Spielerei
+   IDEA: ein Blatt aus dem Rechenheft: kariertes Papier, Kästchen für jede Ziffer
+   PICTURE: gezeichnete Spielwürfel und Würfelquader, Tintenkleckse in den Rechnungen
+   COLOUR and TYPE: weißes Papier, Heftblau #1f4e9c, Kästchen hellblau, Korrektur-Rot #d0312d; Fredoka für Überschriften, Andika (Leselern-Schrift) für Text
+   LAYOUT: eine Spalte wie ein DIN-A4-Blatt, nummerierte Aufgabenkästen, Lösungen per Knopf */
+:root{color-scheme:light dark;--bg:light-dark(#eef2f7,#141a24);--paper:light-dark(#fff,#1c2430);--ink:light-dark(#1b2330,#e8edf5);--blue:light-dark(#1f4e9c,#8fb4ff);--grid:light-dark(#cfe0f3,#2c3a50);--red:light-dark(#d0312d,#ff7b72);--soft:light-dark(#f3f7fc,#222c3a);--muted:light-dark(#5a6678,#a5b0c0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Andika,"Comic Neue",system-ui,sans-serif;overflow-x:clip}
+.paper{max-width:860px;margin:24px auto;background:var(--paper);padding:clamp(18px,4vw,48px);border-radius:6px;box-shadow:0 2px 18px #0002}
+header h1{font:600 clamp(28px,5vw,40px)/1.05 Fredoka,sans-serif;color:var(--blue);margin:0 0 6px;text-wrap:balance}
+header p{margin:0;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:12px 28px;margin:18px 0 8px}
+.meta span{flex:1 1 200px;border-bottom:1.5px solid var(--ink);padding-bottom:2px}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--paper);padding:10px 0;border-bottom:1px solid var(--grid);margin-bottom:8px}
+.bar button{font:600 16px Fredoka,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--blue);background:var(--blue);color:var(--paper);cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.bar button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.bar small{color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px}
+nav a{color:var(--blue)}
+section{border:2px solid var(--grid);border-radius:14px;padding:18px clamp(12px,3vw,24px) 20px;margin:22px 0;break-inside:avoid}
+section h2{font:600 22px/1.2 Fredoka,sans-serif;color:var(--blue);margin:0 0 10px;display:flex;gap:10px;align-items:baseline}
+section h2 b{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:50%;background:var(--blue);color:var(--paper);font-size:18px}
+h3{font-size:17px;margin:16px 0 6px}
+.hint{color:var(--muted);font-size:15px;margin:0 0 10px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px 28px}
+.row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;padding:4px 0}
+.n{white-space:nowrap;font-weight:700}
+.blank{display:inline-block;min-width:110px;border-bottom:1.5px solid var(--ink);text-align:center;white-space:nowrap}
+.blank.w{min-width:min(100%,520px)}
+.sol{color:var(--red);font-weight:700;visibility:hidden}
+.show .sol{visibility:visible}
+table.stw{border-collapse:collapse;margin:6px 0 12px;width:100%;max-width:560px}
+.stw th,.stw td{border:1.5px solid var(--blue);text-align:center;height:36px;width:14%;font-size:18px}
+.stw th{background:var(--soft);color:var(--blue);font-family:Fredoka,sans-serif}
+.stw td.l{width:auto;text-align:left;padding:0 8px;font-size:16px}
+.calcs{display:flex;flex-wrap:wrap;gap:18px 26px}
+.calc{display:grid;grid-template-columns:repeat(7,28px);grid-auto-rows:28px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;border:1px solid var(--grid);padding:0;font-size:20px}
+.calc i{font-style:normal;display:grid;place-items:center}
+.calc .op{color:var(--blue);font-weight:700}
+.calc .line{grid-column:1/-1;height:0;border-top:2.5px solid var(--ink);align-self:center}
+.calc .r{color:var(--red);font-weight:700}
+.calc .r span{visibility:hidden}.show .calc .r span{visibility:visible}
+.blot{position:relative}
+.blot::before{content:"";position:absolute;inset:1px;background:radial-gradient(circle at 40% 38%,#2b3a6b 0 55%,transparent 56%),radial-gradient(circle at 70% 70%,#2b3a6b 0 30%,transparent 31%),radial-gradient(circle at 22% 75%,#2b3a6b 0 22%,transparent 23%),radial-gradient(circle at 78% 25%,#2b3a6b 0 18%,transparent 19%)}
+.blot span{position:relative;color:#fff;visibility:hidden;font-weight:700}
+.show .blot span{visibility:visible}
+.riddles li,.sach li{margin:0 0 14px}
+ol{padding-left:1.4em;margin:0}
+.dice{display:flex;flex-wrap:wrap;gap:22px;align-items:center}
+.dice figure{margin:0;text-align:center;font-size:15px;color:var(--muted)}
+.track{display:flex;align-items:center;gap:0;flex-wrap:wrap}
+.cell{width:52px;height:52px;border:2px solid var(--blue);border-radius:8px;display:grid;place-items:center;font:600 24px Fredoka,sans-serif}
+.cell.start{background:var(--soft);color:var(--blue)}
+.arrow{color:var(--blue);font-size:22px;padding:0 4px}
+svg.cub{max-width:100%;height:auto}
+.cubes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+.cubes figure{margin:0;border:1.5px dashed var(--grid);border-radius:10px;padding:10px}
+.cubes figcaption{font-size:16px;margin-top:6px}
+.sach .work{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;margin-top:6px}
+.sach .work span:nth-child(odd){font-weight:700;color:var(--blue)}
+.sach .work span:nth-child(even){border-bottom:1.5px solid var(--ink);min-height:28px}
+.note{font-size:14px;color:var(--muted);margin-top:28px}
+@media(max-width:600px){.paper{margin:0;border-radius:0}.stw th,.stw td{font-size:15px}}
+@media print{body{background:#fff}.paper{box-shadow:none;margin:0;max-width:none;padding:0}.bar,nav{display:none}section{border-color:#bbb}}
+</style>
+</head>
+<body>
+<main class="paper" id="sheet">
+<header>
+  <h1>Übungsblatt Mathe – Zahlen bis 1 000 000</h1>
+  <p>Klasse 4 · Vorbereitung auf die Mathearbeit</p>
+  <div class="meta"><span>Name:</span><span>Datum:</span></div>
+</header>
+<div class="bar">
+  <button id="tg" aria-pressed="false">Lösungen zeigen</button>
+  <nav><a href="#a1">Nachbarzahlen</a><a href="#a2">Stellenwerte</a><a href="#a3">Schriftlich</a><a href="#a4">Zahlwörter</a><a href="#a5">Rätsel</a><a href="#a6">Kippfolge</a><a href="#a7">Sachaufgaben</a><a href="#a8">Kleckse</a><a href="#a9">Würfelquader</a></nav>
+</div>
+
+<section id="a1"><h2><b>1</b>Nachbarzahlen</h2>
+  <h3>a) Schreibe Vorgänger und Nachfolger auf.</h3>
+  <div class="grid2" id="vn"></div>
+  <h3>b) Nachbar-Hunderttausender</h3>
+  <div class="grid2" id="nh"></div>
+  <h3>c) Nachbar-Zehntausender</h3>
+  <div class="grid2" id="nz"></div>
+  <h3>d) Nachbar-Tausender</h3>
+  <div class="grid2" id="nt"></div>
+</section>
+
+<section id="a2"><h2><b>2</b>Stellenwerttafel</h2>
+  <h3>a) Welche Zahl steht in der Tafel?</h3>
+  <table class="stw" id="st1"></table>
+  <h3>b) Trage die Zahlen in die Stellenwerttafel ein.</h3>
+  <table class="stw" id="st2"></table>
+  <h3>c) Knobelaufgabe: Bündle und schreibe die Zahl.</h3>
+  <div id="st3"></div>
+</section>
+
+<section id="a3"><h2><b>3</b>Schriftlich rechnen</h2>
+  <p class="hint">Rechne in deinem Heft oder direkt in den Kästchen. Denke an die Überträge!</p>
+  <h3>a) Addieren</h3><div class="calcs" id="plus"></div>
+  <h3>b) Subtrahieren</h3><div class="calcs" id="minus"></div>
+</section>
+
+<section id="a4"><h2><b>4</b>Zahlwort und Zahl</h2>
+  <h3>a) Schreibe als Zahl.</h3><div id="w1"></div>
+  <h3>b) Schreibe als Zahlwort.</h3><div id="w2"></div>
+</section>
+
+<section id="a5"><h2><b>5</b>Zahlenrätsel</h2>
+  <ol class="riddles" id="rid"></ol>
+</section>
+
+<section id="a6"><h2><b>6</b>Kippfolge mit dem Würfel</h2>
+  <p class="hint">Merke: Gegenüberliegende Seiten ergeben zusammen immer 7. Der Würfel kippt über eine Kante ins nächste Feld. Pfeil → kippt nach rechts, ↓ kippt nach vorne (zu dir hin), ↑ kippt nach hinten. Schreibe in jedes Feld die Zahl, die <b>oben</b> liegt.</p>
+  <div id="kipp"></div>
+</section>
+
+<section id="a7"><h2><b>7</b>Sachaufgaben</h2>
+  <p class="hint">Schreibe immer Frage (F), Rechnung (R) und Antwort (A).</p>
+  <ol class="sach" id="sach"></ol>
+</section>
+
+<section id="a8"><h2><b>8</b>Klecksaufgaben</h2>
+  <p class="hint">Unter jedem Klecks versteckt sich eine Ziffer. Finde sie heraus!</p>
+  <div class="calcs" id="klecks"></div>
+</section>
+
+<section id="a9"><h2><b>9</b>Würfelgebäude und Quader</h2>
+  <p class="hint">Alle kleinen Würfel sind gleich groß.</p>
+  <div class="cubes" id="cub"></div>
+  <div class="row" style="margin-top:14px"><span>e) Ein Quader ist 6 Würfel lang, 4 Würfel breit und 3 Würfel hoch. Wie viele Würfel braucht man?</span> <span class="blank"><span class="sol">6 · 4 · 3 = 72</span></span></div>
+</section>
+
+<p class="note">Zum Ausdrucken: im Browser „Drucken“ wählen. Mit „Lösungen zeigen“ erscheinen alle Ergebnisse in Rot – vor dem Druck für die Kinder ausschalten.</p>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const f=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const S=t=>`<span class="sol">${t}</span>`;
+const B=t=>`<span class="blank">${S(t)}</span>`;
+
+// 1 Nachbarzahlen
+$('vn').innerHTML=[45600,299999,700000,180909,99999,503010].map(n=>`<div class="row">${B(f(n-1))} <span class="n">${f(n)}</span> ${B(f(n+1))}</div>`).join('');
+const nb=(id,arr,u)=>$(id).innerHTML=arr.map(n=>{const lo=Math.floor(n/u)*u;return `<div class="row">${B(f(lo))} &lt; <span class="n">${f(n)}</span> &lt; ${B(f(lo+u))}</div>`}).join('');
+nb('nh',[345678,82450,709001,999000],100000);
+nb('nz',[345678,507300,96999,240010],10000);
+nb('nt',[345678,129050,800999,4501],1000);
+
+// 2 Stellenwerttafel
+const H='<tr><th>HT</th><th>ZT</th><th>T</th><th>H</th><th>Z</th><th>E</th><th class="l">Zahl</th></tr>';
+$('st1').innerHTML=H+[[3,0,5,2,0,8],[0,7,0,0,4,1],[9,0,0,9,0,0],[1,1,0,1,1,0]].map(r=>`<tr>${r.map((d,i)=>`<td>${i<r.findIndex(x=>x)?'':d}</td>`).join('')}<td class="l">${S(f(+r.join('')))}</td></tr>`).join('');
+$('st2').innerHTML=H+[640315,82007,500050,1000].map(n=>{const d=String(n).padStart(6,' ').split('');return `<tr>${d.map(x=>`<td>${x.trim()?S(x):''}</td>`).join('')}<td class="l"><b>${f(n)}</b></td></tr>`}).join('');
+$('st3').innerHTML=[['4 HT + 12 T + 3 H + 15 E',412315],['2 HT + 15 ZT + 6 H',350600],['9 ZT + 14 T + 2 Z',104020]].map(([t,n])=>`<div class="row"><span>${t} =</span> ${B(f(n))}</div>`).join('');
+
+// 3 + 8 Rechnungen in Kästchen
+function calc(nums,op,res,blots){
+  // nums: Strings mit Ziffern oder '?', res: richtiges Ergebnis (String), blots: Ergebnis-Muster oder null
+  let h='';
+  nums.forEach((s,i)=>{const p=s.padStart(6,' ');h+=`<i class="op">${i?op:''}</i>`+[...p].map(c=>c===' '?'<i></i>':c==='?'?'<i class="blot"><span></span></i>':`<i>${c}</i>`).join('')});
+  h+='<i class="line"></i>';
+  const r=String(res).padStart(6,' '),pat=(blots||'').padStart(6,' ');
+  h+='<i></i>'+[...r].map((c,k)=>c===' '?'<i></i>':blots?(pat[k]==='?'?'<i class="blot"><span></span></i>':`<i>${c}</i>`):`<i class="r"><span>${c}</span></i>`).join('');
+  return `<div class="calc" style="grid-template-rows:repeat(${nums.length},28px) 6px 28px">${h}</div>`;
+}
+$('plus').innerHTML=[[[345286,127539],472825],[[408765,296458],705223],[[67384,215907,93452],376743],[[599999,300001],900000]].map(([a,r])=>calc(a.map(String),'+',r)).join('');
+$('minus').innerHTML=[[[735482,216357],519125],[[600000,248563],351437],[[504030,87456],416574],[[912345,456789],455556]].map(([a,r])=>calc(a.map(String),'−',r)).join('');
+// Klecksaufgaben (jede eindeutig lösbar, per Programm geprüft)
+const K=[['34?628','231457','5770?5','+',['345628','231457','577085']],
+ ['4?6839','238?47','66538?','+',['426839','238547','665386']],
+ ['2?5645','16?308','?439?3','+',['275645','168308','443953']],
+ ['7?5482','216?57','51912?','−',['735482','216357','519125']],
+ ['620?00','24556?','3?4837','−',['620400','245563','374837']],
+ ['?130?7','2?549?','53?525','−',['813017','275492','537525']]];
+$('klecks').innerHTML=K.map(([a,b,c,op])=>calc([a,b],op,c.replace(/\?/g,'0'),c)).join('');
+[...$('klecks').children].forEach((el,i)=>{const [a,b,c,,full]=K[i];const sp=el.querySelectorAll('.blot span');let k=0;[a,b,c].forEach((s,j)=>[...s].forEach((ch,p)=>{if(ch==='?')sp[k++].textContent=full[j][p]}))});
+
+// 4 Zahlwörter
+$('w1').innerHTML=[['zweihundertvierundachtzigtausendfünfhundertsiebzehn',284517],['neunhunderttausendsechzig',900060],['siebzigtausenddreihundertvier',70304],['fünfhundertelftausendeinhundertelf',511111],['sechshunderttausendzwölf',600012]].map(([w,n])=>`<div class="row"><span style="overflow-wrap:anywhere">${w}</span> = ${B(f(n))}</div>`).join('');
+$('w2').innerHTML=[[345209,'dreihundertfünfundvierzigtausendzweihundertneun'],[408070,'vierhundertachttausendsiebzig'],[16450,'sechzehntausendvierhundertfünfzig'],[999999,'neunhundertneunundneunzigtausendneunhundertneunundneunzig']].map(([n,w])=>`<div class="row"><span class="n">${f(n)}</span> = <span class="blank w" style="overflow-wrap:anywhere">${S(w)}</span></div>`).join('');
+
+// 5 Zahlenrätsel
+$('rid').innerHTML=[['Meine Zahl hat 4 Hunderttausender, 0 Zehntausender, 7 Tausender, 2 Hunderter, 0 Zehner und 9 Einer.',407209],
+ ['Ich bin der Nachfolger von 299 999.',300000],
+ ['Ich liege genau in der Mitte zwischen 400 000 und 500 000.',450000],
+ ['Wenn du 45 000 zu mir addierst, erhältst du 200 000.',155000],
+ ['Ich bin die größte sechsstellige Zahl, in der keine Ziffer doppelt vorkommt.',987654],
+ ['Ich bin die kleinste sechsstellige Zahl aus den Ziffern 3, 0, 5, 8, 1 und 6. Jede Ziffer kommt genau einmal vor.',103568],
+ ['Ich bin sechsstellig, alle meine Ziffern sind gleich und ihre Summe ist 24.',444444]]
+ .map(([t,n])=>`<li>${t}<br>Die Zahl heißt: ${B(f(n))}</li>`).join('');
+
+// 6 Kippfolge – Würfel zeichnen (Schrägbild: oben, vorne, rechts)
+const PIPS={1:[[.5,.5]],2:[[.25,.25],[.75,.75]],3:[[.25,.25],[.5,.5],[.75,.75]],4:[[.25,.25],[.75,.25],[.25,.75],[.75,.75]],5:[[.25,.25],[.75,.25],[.5,.5],[.25,.75],[.75,.75]],6:[[.25,.22],[.75,.22],[.25,.5],[.75,.5],[.25,.78],[.75,.78]]};
+function die([T,F,R]){
+  const s=60,d=32,x0=4,y0=4+d,pts=n=>PIPS[n].map(([u,v])=>`<circle cx="${u}" cy="${v}" r=".09"/>`).join('');
+  const face=(m,n,fill)=>`<g transform="matrix(${m})"><rect width="1" height="1" fill="${fill}" stroke="#1f4e9c" stroke-width="${1.6/s}" vector-effect="non-scaling-stroke"/><g fill="#1b2330">${pts(n)}</g></g>`;
+  return `<svg class="cub" width="${s+d+8}" height="${s+d+8}" viewBox="0 0 ${s+d+8} ${s+d+8}" role="img" aria-label="Würfel: oben ${T}, vorne ${F}, rechts ${R}">`+
+   face(`${s},0,${-d},${d},${x0+d},${y0-d}`,T,'#ffffff')+face(`${s},0,0,${s},${x0},${y0}`,F,'#eef3fb')+face(`${d},${-d},0,${s},${x0+s},${y0}`,R,'#d9e4f5')+'</svg>';
+}
+const roll=([T,F,R],m)=>m==='R'?[7-R,F,T]:m==='V'?[7-F,T,R]:[F,7-T,R];
+const AR={R:'→',V:'↓',H:'↑'};
+function track(start,moves){
+  // Felder auf Gitter anordnen
+  let x=0,y=0,s=start;const cells=[{x,y,t:start[0],st:1}];
+  for(const m of moves){s=roll(s,m);if(m==='R')x++;if(m==='V')y++;if(m==='H')y--;cells.push({x,y,t:s[0],m})}
+  const minY=Math.min(...cells.map(c=>c.y)),W=Math.max(...cells.map(c=>c.x))+1,Hh=Math.max(...cells.map(c=>c.y))-minY+1,c=84;
+  let g='';cells.forEach((k,i)=>{const X=k.x*c+20,Y=(k.y-minY)*c+6;
+    g+=`<rect x="${X}" y="${Y}" width="50" height="50" rx="8" fill="${k.st?'#eef3fb':'#fff'}" stroke="#1f4e9c" stroke-width="2"/>`;
+    g+=k.st?`<text x="${X+25}" y="${Y+34}" text-anchor="middle" font-size="24" font-family="Fredoka" fill="#1f4e9c">${k.t}</text>`:`<text class="svs" x="${X+25}" y="${Y+34}" text-anchor="middle" font-size="24" font-family="Fredoka" font-weight="700" fill="#d0312d">${k.t}</text>`;
+    if(i){const p=cells[i-1],ax=(p.x+k.x)/2*c+20+25,ay=((p.y+k.y)/2-minY)*c+6+25;g+=`<text x="${ax}" y="${ay+7}" text-anchor="middle" font-size="20" fill="#1f4e9c" font-weight="700">${AR[k.m]}</text>`}});
+  return {svg:`<svg class="cub" width="${W*c+30}" height="${Hh*c+10}" viewBox="0 0 ${W*c+30} ${Hh*c+10}">${g}</svg>`,end:s};
+}
+const KT=[['a) Der Würfel kippt viermal nach rechts.',[1,2,3],'RRRR',''],
+ ['b) Der Würfel kippt nach dem Pfeil-Weg.',[2,1,4],'RRVVR','Welche Zahl liegt am Ende <b>unten</b>?'],
+ ['c) Noch ein Weg mit Kurven.',[5,1,3],'RVRHR','Welche Zahl liegt am Ende <b>vorne</b>?']];
+$('kipp').innerHTML=KT.map(([t,st,mv,q])=>{const r=track(st,mv);
+  const extra=q?`<div class="row">${q} ${B(q.includes('unten')?String(7-r.end[0]):String(r.end[1]))}</div>`:'';
+  return `<h3>${t}</h3><div class="dice"><figure>${die(st)}<figcaption>Start</figcaption></figure><div>${r.svg}</div></div>${extra}`}).join('');
+
+// 7 Sachaufgaben
+$('sach').innerHTML=[['Ein Fußballstadion hat 48 750 Plätze. Beim Spiel am Samstag kommen 39 486 Zuschauer. Wie viele Plätze bleiben frei?','48 750 − 39 486 = 9 264','Es bleiben 9 264 Plätze frei.'],
+ ['Familie Kaya kauft ein Auto für 23 490 €. Sie zahlen sofort 15 000 €. Wie viel Geld müssen sie noch bezahlen?','23 490 € − 15 000 € = 8 490 €','Sie müssen noch 8 490 € bezahlen.'],
+ ['Eine Bücherei hat 12 345 Kinderbücher und 28 760 Bücher für Erwachsene. Im Januar kommen 1 248 neue Bücher dazu.','12 345 + 28 760 + 1 248 = 42 353','Die Bücherei hat jetzt 42 353 Bücher.'],
+ ['Ein Bauer erntet im ersten Jahr 125 400 kg Kartoffeln. Im zweiten Jahr erntet er 18 650 kg weniger. Wie viele Kilogramm erntet er in beiden Jahren zusammen?','125 400 − 18 650 = 106 750; 125 400 + 106 750 = 232 150','Er erntet zusammen 232 150 kg Kartoffeln.'],
+ ['Eine Stadt hat 86 402 Einwohner. In einem Jahr ziehen 2 315 Menschen weg und 3 108 Menschen ziehen neu hinzu. Wie viele Einwohner hat die Stadt danach?','86 402 − 2 315 = 84 087; 84 087 + 3 108 = 87 195','Die Stadt hat danach 87 195 Einwohner.']]
+ .map(([t,r,a],i)=>`<li>${t}${i===2?' Stelle selbst eine passende Frage!':''}<div class="work"><span>F:</span><span>${i===2?S('Wie viele Bücher hat die Bücherei jetzt?'):''}</span><span>R:</span><span>${S(r)}</span><span>A:</span><span>${S(a)}</span></div></li>`).join('');
+
+// 9 Würfelquader (Schrägbild)
+function cubes(list,box,w=250){
+  const s=24,P=(x,y,z)=>[x*s+y*s*.5,-z*s-y*s*.5];
+  const all=[...list];if(box)all.push([box[0]-1,box[1]-1,box[2]-1]);
+  const xs=[],ys=[];all.concat([[0,0,0]]).forEach(([x,y,z])=>[[x,y,z],[x+1,y+1,z+1],[x,y+1,z+1],[x+1,y,z]].forEach(p=>{const[a,b]=P(...p);xs.push(a);ys.push(b)}));
+  const mx=Math.min(...xs)-6,my=Math.min(...ys)-6,W=Math.max(...xs)-mx+6,Hh=Math.max(...ys)-my+6;
+  const pt=(x,y,z)=>{const[a,b]=P(x,y,z);return `${(a-mx).toFixed(1)},${(b-my).toFixed(1)}`};
+  const poly=(ps,fill)=>`<polygon points="${ps.map(p=>pt(...p)).join(' ')}" fill="${fill}" stroke="#1f4e9c" stroke-width="1.3" stroke-linejoin="round"/>`;
+  let g='';const line=(a,b,dash)=>`<line x1="${pt(...a).split(',')[0]}" y1="${pt(...a).split(',')[1]}" x2="${pt(...b).split(',')[0]}" y2="${pt(...b).split(',')[1]}" stroke="#7d8da6" stroke-width="1.4" ${dash?'stroke-dasharray="4 4"':''}/>`;
+  if(box){const[L,Wd,Hb]=box;g+=line([0,Wd,0],[L,Wd,0],1)+line([0,Wd,0],[0,0,0],1)+line([0,Wd,0],[0,Wd,Hb],1);}
+  [...list].sort((a,b)=>b[1]-a[1]||a[2]-b[2]||a[0]-b[0]).forEach(([x,y,z])=>{
+    g+=poly([[x,y,z],[x+1,y,z],[x+1,y,z+1],[x,y,z+1]],'#ffd36e')+poly([[x,y,z+1],[x+1,y,z+1],[x+1,y+1,z+1],[x,y+1,z+1]],'#ffe9a8')+poly([[x+1,y,z],[x+1,y+1,z],[x+1,y+1,z+1],[x+1,y,z+1]],'#f0b43c')});
+  if(box){const[L,Wd,Hb]=box;[[[0,0,0],[L,0,0]],[[L,0,0],[L,Wd,0]],[[L,Wd,0],[L,Wd,Hb]],[[0,0,0],[0,0,Hb]],[[L,0,0],[L,0,Hb]],[[0,0,Hb],[L,0,Hb]],[[L,0,Hb],[L,Wd,Hb]],[[0,0,Hb],[0,Wd,Hb]],[[0,Wd,Hb],[L,Wd,Hb]]].forEach(([a,b])=>g+=line(a,b))}
+  return `<svg class="cub" width="${w}" viewBox="0 0 ${W.toFixed(0)} ${Hh.toFixed(0)}" role="img" aria-label="Würfelbild">${g}</svg>`;
+}
+const quad=(L,W,H)=>{const r=[];for(let x=0;x<L;x++)for(let y=0;y<W;y++)for(let z=0;z<H;z++)r.push([x,y,z]);return r};
+const stairs=[];for(let x=0;x<4;x++)for(let y=0;y<2;y++)for(let z=0;z<=x;z++)stairs.push([x,y,z]);
+const partB=[[0,0,0],[1,0,0],[2,0,0],[3,0,0],[3,1,0],[3,2,0],[3,2,1],[3,2,2]];
+const partC=[[0,0,0],[1,0,0],[2,0,0],[3,0,0],[4,0,0],[4,1,0],[4,2,0],[4,2,1]];
+$('cub').innerHTML=[[cubes(quad(3,2,2)),'a) Wie viele Würfel hat dieser Quader?','3 · 2 · 2 = 12'],
+ [cubes(partB,[4,3,3]),'b) Wie viele Würfel passen insgesamt in die Kiste?','4 · 3 · 3 = 36'],
+ [cubes(partC,[5,3,2]),'c) 8 Würfel liegen schon drin. Wie viele fehlen noch, bis die Kiste voll ist?','5 · 3 · 2 = 30; 30 − 8 = 22'],
+ [cubes(stairs),'d) Die Treppe ist 2 Würfel tief. Wie viele Würfel hat sie? Wie viele fehlen bis zum Quader (4 lang, 2 tief, 4 hoch)?','2 + 4 + 6 + 8 = 20; 32 − 20 = 12']]
+ .map(([svg,t,sol])=>`<figure>${svg}<figcaption>${t}<br>${B(sol)}</figcaption></figure>`).join('');
+document.querySelectorAll('.svs').forEach(e=>e.classList.add('sol'));
+
+// Lösungen umschalten
+const tg=$('tg');tg.addEventListener('click',()=>{const on=tg.getAttribute('aria-pressed')!=='true';tg.setAttribute('aria-pressed',on);tg.textContent=on?'Lösungen ausblenden':'Lösungen zeigen';$('sheet').classList.toggle('show',on)});
+}
+</script>
+</body>
+</html>
